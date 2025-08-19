@@ -1,0 +1,124 @@
+/* Admin Styles */
+.wrap {
+    margin: 20px;
+}
+
+.wp-list-table th, .wp-list-table td {
+    vertical-align: middle;
+}
+
+.ft-rating-stars {
+    color: #ffc107;
+    font-size: 16px;
+}
+
+.button-danger {
+    color: #a00;
+    border-color: #a00;
+}
+
+.button-danger:hover {
+    color: #fff;
+    background: #a00;
+    border-color: #a00;
+}
+
+.color-field {
+    width: 100px;
+}
+
+.form-table th {
+    width: 200px;
+}
+
+/* Testimonials preview animations */
+.ft-testimonials-preview-below .ft-testimonial-item,
+.ft-testimonials-preview-below .ft-testimonial-author,
+.ft-testimonials-preview-below .ft-testimonial-content,
+.ft-testimonials-preview-below .ft-testimonial-avatar {
+    transition: all 0.3s ease;
+}
+
+/* Entrance animation */
+.ft-testimonials-preview-below .ft-testimonial-item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ft-admin-enter 0.5s ease-out forwards;
+}
+.ft-testimonials-preview-below .ft-testimonial-item:nth-child(1) { animation-delay: 0.1s; }
+.ft-testimonials-preview-below .ft-testimonial-item:nth-child(2) { animation-delay: 0.2s; }
+.ft-testimonials-preview-below .ft-testimonial-item:nth-child(3) { animation-delay: 0.3s; }
+
+/* Hover animation */
+.ft-testimonials-preview-below .ft-testimonial-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Hover effect classes for admin preview */
+.ft-testimonials-preview-below.ft-hover-lift .ft-testimonial-item:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2) !important;
+}
+.ft-testimonials-preview-below.ft-hover-tilt .ft-testimonial-item:hover {
+    transform: perspective(500px) rotateX(5deg) rotateY(5deg) !important;
+}
+.ft-testimonials-preview-below.ft-hover-color-overlay .ft-testimonial-item {
+    position: relative;
+    overflow: hidden;
+}
+.ft-testimonials-preview-below.ft-hover-color-overlay .ft-testimonial-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(255,0,150,0.3), rgba(0,150,255,0.3));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.ft-testimonials-preview-below.ft-hover-color-overlay .ft-testimonial-item:hover::before {
+    opacity: 1;
+}
+.ft-testimonials-preview-below.ft-hover-border-highlight .ft-testimonial-item {
+    position: relative;
+}
+.ft-testimonials-preview-below.ft-hover-border-highlight .ft-testimonial-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border: 2px solid #0073aa;
+    transition: all 0.3s ease;
+}
+.ft-testimonials-preview-below.ft-hover-border-highlight .ft-testimonial-item:hover::after {
+    width: 100%;
+    height: 100%;
+}
+
+/* Ensure preview items always visible */
+.ft-testimonials-preview-below .ft-testimonial-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+#post-body.metabox-holder.columns-2 {
+    display: flex;
+    align-items: flex-start;
+}
+#post-body-content {
+    flex: 1;
+    margin-right: 20px;
+    box-sizing: border-box;
+}
+#postbox-container-1 {
+    flex: 0 0 300px;
+}
+
+@keyframes ft-admin-enter {
+    to { opacity: 1; transform: translateY(0); }
+}
